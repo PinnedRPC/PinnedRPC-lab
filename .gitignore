@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+reports/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+/pinnedrpc.prom
