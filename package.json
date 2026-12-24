@@ -1,0 +1,48 @@
+{
+  "name": "pinned-rpc-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Block-pinned RPC failover correctness under injected faults",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.14.0",
+    "npm": ">=10"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "demo": "npm run build --silent && node dist/cli.js",
+    "report": "npm run build --silent && node dist/cli.js --json",
+    "check": "npm test",
+    "matrix": "npm run build --silent && node scripts/matrix.mjs",
+    "metrics": "npm run build --silent && node dist/cli.js --metrics"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@types/node": "22.15.3",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@prometheus-io/client": "0.16.1"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "dist/*.map",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "pinnedrpc": "./dist/cli.js"
+  }
+}
