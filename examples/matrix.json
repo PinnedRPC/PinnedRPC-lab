@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0",
+  "reports": [
+    {
+      "schemaVersion": "1.0",
+      "scenario": "healthy",
+      "environment": {
+        "clientVersion": "anvil/v1.7.1",
+        "chainId": "0x7a69",
+        "timeoutMs": 500
+      },
+      "anchor": {
+        "chainId": "0x7a69",
+        "blockNumber": "0x1",
+        "blockHash": "0xa31059562a116a824f88a36c6d4c3461097e7720059f4441c59e33dbdab7c739",
+        "address": "0x0000000000000000000000000000000000001234",
+        "expectedBalanceWei": "100"
+      },
+      "latestBalanceWei": "300",
+      "expectedOutcomes": [
+        "healthy"
+      ],
+      "expectedSelected": "healthy",
+      "selection": {
+        "selected": "healthy",
+        "attempts": [
+          {
+            "endpoint": "healthy",
+            "outcome": "healthy",
+            "step": "pinned-balance",
+            "elapsedMs": 12.551,
+            "details": "Endpoint returned the intended chain, canonical block and reference state",
+            "observedBalanceWei": "100"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "scenario": "recover",
+      "environment": {
+        "clientVersion": "anvil/v1.7.1",
+        "chainId": "0x7a69",
+        "timeoutMs": 500
+      },
+      "anchor": {
+        "chainId": "0x7a69",
+        "blockNumber": "0x1",
+        "blockHash": "0xa31059562a116a824f88a36c6d4c3461097e7720059f4441c59e33dbdab7c739",
+        "address": "0x0000000000000000000000000000000000001234",
+        "expectedBalanceWei": "100"
+      },
+      "latestBalanceWei": "300",
+      "expectedOutcomes": [
+        "timeout",
+        "http-error",
+        "invalid-response",
+        "wrong-chain",
+        "behind-anchor",
+        "anchor-mismatch",
+        "unsupported-pin",
+        "rpc-error",
+        "state-mismatch",
+        "healthy"
+      ],
+      "expectedSelected": "healthy",
+      "selection": {
+        "selected": "healthy",
+        "attempts": [
+          {
+            "endpoint": "timeout",
+            "outcome": "timeout",
+            "step": "chain-id",
+            "elapsedMs": 500.716,
+            "details": "Request timed out"
+          },
+          {
+            "endpoint": "http-error",
+            "outcome": "http-error",
+            "step": "chain-id",
+            "elapsedMs": 2.201,
+            "details": "HTTP 503"
+          },
+          {
+            "endpoint": "invalid-response",
+            "outcome": "invalid-response",
+            "step": "chain-id",
+            "elapsedMs": 1.065,
+            "details": "JSON-RPC version or ID mismatch"
+          },
+          {
+            "endpoint": "wrong-chain",
+            "outcome": "wrong-chain",
+            "step": "chain-id",
+            "elapsedMs": 1.213,
+            "details": "Endpoint chain ID differs from reference"
+          },
+          {
+            "endpoint": "behind-anchor",
+            "outcome": "behind-anchor",
+            "step": "head",
+            "elapsedMs": 4.343,
+            "details": "Endpoint head precedes anchor"
+          },
+          {
+            "endpoint": "anchor-mismatch",
+            "outcome": "anchor-mismatch",
+            "step": "canonical-block",
+            "elapsedMs": 5.104,
+            "details": "Block at reference height has a different identity"
+          },
+          {
+            "endpoint": "unsupported-pin",
+            "outcome": "unsupported-pin",
+            "step": "pinned-balance",
+            "elapsedMs": 5.038,
+            "details": "Endpoint rejected the pinned query"
+          },
+          {
+            "endpoint": "rpc-error",
+            "outcome": "rpc-error",
+            "step": "pinned-balance",
+            "elapsedMs": 4.902,
+            "details": "JSON-RPC error -32000"
+          },
+          {
+            "endpoint": "latest-substitution",
+            "outcome": "state-mismatch",
+            "step": "pinned-balance",
+            "elapsedMs": 5.327,
+            "details": "Pinned result differs from the known reference balance",
+            "observedBalanceWei": "300"
+          },
+          {
+            "endpoint": "healthy",
+            "outcome": "healthy",
+            "step": "pinned-balance",
+            "elapsedMs": 5.876,
+            "details": "Endpoint returned the intended chain, canonical block and reference state",
+            "observedBalanceWei": "100"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "schemaVersion": "1.0",
+      "scenario": "unavailable",
+      "environment": {
+        "clientVersion": "anvil/v1.7.1",
+        "chainId": "0x7a69",
+        "timeoutMs": 500
+      },
+      "anchor": {
+        "chainId": "0x7a69",
+        "blockNumber": "0x1",
+        "blockHash": "0xdc83bc02d07d79d2780c07b86503ac4d84464122324bb83bc5bdf2ee3c966919",
+        "address": "0x0000000000000000000000000000000000001234",
+        "expectedBalanceWei": "100"
+      },
+      "latestBalanceWei": "300",
+      "expectedOutcomes": [
+        "timeout",
+        "http-error",
+        "invalid-response",
+        "wrong-chain",
+        "behind-anchor",
+        "anchor-mismatch",
+        "unsupported-pin",
+        "rpc-error",
+        "state-mismatch"
+      ],
+      "expectedSelected": null,
+      "selection": {
+        "selected": null,
+        "attempts": [
+          {
+            "endpoint": "timeout",
+            "outcome": "timeout",
+            "step": "chain-id",
+            "elapsedMs": 500.713,
+            "details": "Request timed out"
+          },
+          {
+            "endpoint": "http-error",
+            "outcome": "http-error",
+            "step": "chain-id",
+            "elapsedMs": 1.497,
+            "details": "HTTP 503"
+          },
+          {
+            "endpoint": "invalid-response",
+            "outcome": "invalid-response",
+            "step": "chain-id",
+            "elapsedMs": 1.017,
+            "details": "JSON-RPC version or ID mismatch"
+          },
+          {
+            "endpoint": "wrong-chain",
+            "outcome": "wrong-chain",
+            "step": "chain-id",
+            "elapsedMs": 0.996,
+            "details": "Endpoint chain ID differs from reference"
+          },
+          {
+            "endpoint": "behind-anchor",
+            "outcome": "behind-anchor",
+            "step": "head",
+            "elapsedMs": 2.08,
+            "details": "Endpoint head precedes anchor"
+          },
+          {
+            "endpoint": "anchor-mismatch",
+            "outcome": "anchor-mismatch",
+            "step": "canonical-block",
+            "elapsedMs": 3.876,
+            "details": "Block at reference height has a different identity"
+          },
+          {
+            "endpoint": "unsupported-pin",
+            "outcome": "unsupported-pin",
+            "step": "pinned-balance",
+            "elapsedMs": 4.457,
+            "details": "Endpoint rejected the pinned query"
+          },
+          {
+            "endpoint": "rpc-error",
+            "outcome": "rpc-error",
+            "step": "pinned-balance",
+            "elapsedMs": 4.145,
+            "details": "JSON-RPC error -32000"
+          },
+          {
+            "endpoint": "latest-substitution",
+            "outcome": "state-mismatch",
+            "step": "pinned-balance",
+            "elapsedMs": 4.302,
+            "details": "Pinned result differs from the known reference balance",
+            "observedBalanceWei": "300"
+          }
+        ]
+      },
+      "passed": true
+    }
+  ]
+}

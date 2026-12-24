@@ -1,0 +1,33 @@
+# HELP pinnedrpc_attempt_result One observed endpoint attempt in this local experiment
+# TYPE pinnedrpc_attempt_result gauge
+pinnedrpc_attempt_result{scenario="recover",endpoint="timeout",outcome="timeout"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="http-error",outcome="http-error"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="invalid-response",outcome="invalid-response"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="wrong-chain",outcome="wrong-chain"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="behind-anchor",outcome="behind-anchor"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="anchor-mismatch",outcome="anchor-mismatch"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="unsupported-pin",outcome="unsupported-pin"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="rpc-error",outcome="rpc-error"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="latest-substitution",outcome="state-mismatch"} 1
+pinnedrpc_attempt_result{scenario="recover",endpoint="healthy",outcome="healthy"} 1
+
+# HELP pinnedrpc_attempt_duration_seconds Elapsed seconds for endpoint probe
+# TYPE pinnedrpc_attempt_duration_seconds gauge
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="timeout",outcome="timeout"} 0.500716
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="http-error",outcome="http-error"} 0.0022010000000000003
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="invalid-response",outcome="invalid-response"} 0.001065
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="wrong-chain",outcome="wrong-chain"} 0.001213
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="behind-anchor",outcome="behind-anchor"} 0.004343
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="anchor-mismatch",outcome="anchor-mismatch"} 0.005104
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="unsupported-pin",outcome="unsupported-pin"} 0.005038
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="rpc-error",outcome="rpc-error"} 0.004902
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="latest-substitution",outcome="state-mismatch"} 0.005327
+pinnedrpc_attempt_duration_seconds{scenario="recover",endpoint="healthy",outcome="healthy"} 0.005876
+
+# HELP pinnedrpc_experiment_pass Whether observed fixture results matched expected outcomes
+# TYPE pinnedrpc_experiment_pass gauge
+pinnedrpc_experiment_pass{scenario="recover"} 1
+
+# HELP pinnedrpc_endpoint_selected Whether a healthy endpoint was selected
+# TYPE pinnedrpc_endpoint_selected gauge
+pinnedrpc_endpoint_selected{scenario="recover"} 1
